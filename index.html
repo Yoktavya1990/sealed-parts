@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0e0706"><title>Opening</title>
-<style>html{background:#0e0706;color:#cdb79a;font:17px/1.6 system-ui,sans-serif}p{position:fixed;inset:45% 24px auto;text-align:center}</style></head><body><p id="w"></p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b0504"><title>Opening</title>
+<style>html{background:#0b0504;color:#cdb79a;font:17px/1.6 system-ui,sans-serif}p{position:fixed;inset:45% 24px auto;text-align:center}</style></head><body><p id="w"></p>
 <script>
 (async()=>{const say=t=>w.textContent=t,late=setTimeout(()=>say("Opening\u2026"),700);try{
 const h=location.hash.slice(1).replace(/-/g,"+").replace(/_/g,"/");if(h.length!==22)throw 1;const K=await crypto.subtle.importKey("raw",Uint8Array.from(atob(h+"=="),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);
 const get=async(n,c)=>{const r=await fetch(n,{cache:c});if(!r.ok)throw 2;const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},K,b.slice(12))};
 let raw;try{raw=await get("i.bin","no-cache")}catch(e){throw e===2||e instanceof TypeError?2:1}const I=JSON.parse(new TextDecoder().decode(raw)),had={};
 window.open_=n=>had[n]||=get(I.files[n][0],"default").then(b=>URL.createObjectURL(new Blob([b],{type:I.files[n][1]})));
-const small=matchMedia("(max-width:760px)").matches,need=["icon.png","font.woff2",small?"tall.jpg":"wide.jpg"],u=await Promise.all(need.map(open_));let t=I.html;need.forEach((n,i)=>t=t.replaceAll("@"+n+"@",u[i]));t=t.replace(/@(wide|tall)\.jpg@/g,u[2]);
+const small=matchMedia("(max-width:760px),(orientation:portrait)").matches,need=["icon.png","font.woff2",small?"tall.jpg":"wide.jpg"],u=await Promise.all(need.map(open_));let t=I.html;need.forEach((n,i)=>t=t.replaceAll("@"+n+"@",u[i]));t=t.replace(/@(wide|tall)\.jpg@/g,u[2]);
 const D=new DOMParser().parseFromString(t,"text/html"),code=[...D.querySelectorAll("script")].map(s=>(s.remove(),s.textContent));clearTimeout(late);document.head.innerHTML=D.head.innerHTML;document.body.innerHTML=D.body.innerHTML;code.forEach(c=>(0,eval)(c));
 }catch(e){clearTimeout(late);say(e===2?"No connection. Please reload the page.":"This link is not complete. Please ask for the full link.")}})();
 </script></body></html>
